@@ -53,3 +53,13 @@ Never:
 
 - Add `Co-authored-by: Claude …` or "Generated with Claude Code" to commits or PRs.
 - Push to `main`, or change GitHub settings, unless the user asks.
+
+## Frontend rules for agents
+
+- **Design spec**: `docs/superpowers/specs/2026-12-27-frontend-v1-design.md` is the source of truth for pages, layout and theme. `/preview` (`src/app/preview/page.tsx`) is a throwaway mockup of it; delete it once the real shell exists.
+- **Theme**: light mode only. Use the tokens in `src/app/globals.css` (`primary`, `muted`, `border`, `page`, `success`, `warning`, `destructive`), never hard-coded colors. Radius is 4px. Fonts are IBM Plex Sans and IBM Plex Mono.
+- **Blue is for actions only**: buttons, links that do something, selected rows. Names, labels, numbers and the sidebar stay in normal text colors.
+- **Components**: use shadcn components first (`pnpm dlx shadcn@latest add <name>`), then run `pnpm exec biome check --write`.
+- **Data**: no backend yet. Pages call typed functions in `src/lib/data/`, never raw fake arrays.
+- **UI text** is in English. The project name is "PrivateCloud Console" (short name `pcc`).
+- **Don't start the dev server** (`pnpm dev`). Tell the user the command and URL, and verify with lint, typecheck and build. Take browser screenshots only when the user asks.
