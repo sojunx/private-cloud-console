@@ -10,6 +10,7 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { Suspense } from "react"
 import {
   Sidebar,
   SidebarContent,
@@ -49,8 +50,40 @@ const GROUPS: { title: string | null; items: NavItem[] }[] = [
   },
 ]
 
+function Nav({
+  groups,
+  pathname,
+}: {
+  groups: typeof GROUPS
+  pathname: string | null
+}) {
+  return groups.map((g) => (
+    <SidebarGroup key={g.title ?? "home"}>
+      {g.title && <SidebarGroupLabel>{g.title}</SidebarGroupLabel>}
+      <SidebarMenu>
+        {g.items.map((item) => (
+          <SidebarMenuItem key={item.href}>
+            <SidebarMenuButton
+              isActive={pathname?.startsWith(item.href) ?? false}
+              className="text-muted-foreground data-active:font-semibold"
+              render={<Link href={item.href} />}
+            >
+              <item.icon />
+              <span>{item.label}</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        ))}
+      </SidebarMenu>
+    </SidebarGroup>
+  ))
+}
+
+/** Reads the URL, so it sits in its own Suspense on dynamic routes. */
+function ActiveNav({ groups }: { groups: typeof GROUPS }) {
+  return <Nav groups={groups} pathname={usePathname()} />
+}
+
 export function AppSidebar({ isAdmin }: { isAdmin: boolean }) {
-  const pathname = usePathname()
   const groups = GROUPS.map((g) => ({
     ...g,
     items: g.items.filter((i) => isAdmin || !i.adminOnly),
@@ -59,25 +92,9 @@ export function AppSidebar({ isAdmin }: { isAdmin: boolean }) {
   return (
     <Sidebar className="top-12 h-[calc(100svh-5rem)]!">
       <SidebarContent>
-        {groups.map((g) => (
-          <SidebarGroup key={g.title ?? "home"}>
-            {g.title && <SidebarGroupLabel>{g.title}</SidebarGroupLabel>}
-            <SidebarMenu>
-              {g.items.map((item) => (
-                <SidebarMenuItem key={item.href}>
-                  <SidebarMenuButton
-                    isActive={pathname.startsWith(item.href)}
-                    className="text-muted-foreground data-active:font-semibold"
-                    render={<Link href={item.href} />}
-                  >
-                    <item.icon />
-                    <span>{item.label}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroup>
-        ))}
+        <Suspense fallback={<Nav groups={groups} pathname={null} />}>
+          <ActiveNav groups={groups} />
+        </Suspense>
       </SidebarContent>
     </Sidebar>
   )
