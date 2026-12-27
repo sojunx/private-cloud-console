@@ -3,6 +3,7 @@ import { AppSidebar } from "@/components/shell/app-sidebar"
 import { StatusBar } from "@/components/shell/status-bar"
 import { TopBar } from "@/components/shell/top-bar"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
+import { Toaster } from "@/components/ui/sonner"
 import { getSession } from "@/lib/session"
 
 async function SessionSidebar() {
@@ -27,6 +28,7 @@ export default function ConsoleLayout({ children }: LayoutProps<"/">) {
           <StatusBar />
         </Suspense>
       </footer>
+      <Toaster position="bottom-right" offset={48} />
     </SidebarProvider>
   )
 }
