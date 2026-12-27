@@ -5,5 +5,5 @@ export default function Home() {
         Private Cloud Console
       </h1>
     </main>
-  );
+  )
 }
