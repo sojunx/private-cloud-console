@@ -42,6 +42,9 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Test
+        run: pnpm test
+
       - uses: actions/cache@v6.1.0
         with:
           path: .next/cache
