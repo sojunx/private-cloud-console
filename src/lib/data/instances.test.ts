@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { listDomains } from "./domains"
 import {
   applyInstanceAction,
@@ -6,12 +6,16 @@ import {
   deleteInstances,
   getInstance,
   getInstanceMetrics,
+  LAUNCH_MS,
   listInstances,
 } from "./instances"
 import { listKeyPairs } from "./key-pairs"
 import { resetStore } from "./store"
 
 beforeEach(resetStore)
+afterEach(() => {
+  vi.useRealTimers()
+})
 
 async function keyId() {
   return (await listKeyPairs())[0].id
@@ -40,6 +44,24 @@ describe("instances", () => {
     expect((await listInstances())[0].name).toBe("api-1")
   })
 
+  it("becomes running once the fake launch time passes", async () => {
+    vi.useFakeTimers()
+    const r = await createInstance(
+      {
+        name: "api-2",
+        size: "small",
+        diskGb: 20,
+        image: "ubuntu-24.04",
+        keyPairId: await keyId(),
+      },
+      "u-owner",
+    )
+    if (!r.ok) throw new Error("launch failed")
+    expect((await getInstance(r.value.id))?.state).toBe("pending")
+    vi.advanceTimersByTime(LAUNCH_MS)
+    expect((await getInstance(r.value.id))?.state).toBe("running")
+  })
+
   it("rejects a duplicate name and an unknown key pair", async () => {
     const r = await createInstance(
       {
@@ -62,7 +84,7 @@ describe("instances", () => {
       {
         name: "Bad Name",
         size: "small",
-        diskGb: 5,
+        diskGb: 500,
         image: "ubuntu-24.04",
         keyPairId: await keyId(),
       },
