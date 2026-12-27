@@ -63,3 +63,12 @@ Never:
 - **Data**: no backend yet. Pages call typed functions in `src/lib/data/`, never raw fake arrays.
 - **UI text** is in English. The project name is "PrivateCloud Console" (short name `pcc`).
 - **Don't start the dev server** (`pnpm dev`). Tell the user the command and URL, and verify with lint, typecheck and build. Take browser screenshots only when the user asks.
+
+## Code conventions
+
+- **Structure**: pages with the shell go in `src/app/(console)/...`; shared components in `src/components/`; typed fake data in `src/lib/data/`.
+- **Naming**: files are kebab-case (`instance-table.tsx`); components are PascalCase (`InstanceTable`).
+- **Server first**: components are Server Components by default. Add `"use client"` only for state, effects, event handlers or browser APIs, and keep that component small.
+- **Forms**: submit through server actions; validate input with zod on the server.
+- **Tests**: Vitest for `src/lib/data/` (`pnpm test`, files `*.test.ts` next to the code). UI is checked by eye.
+- **Empty states**: every list page shows an empty state when it has no rows.
