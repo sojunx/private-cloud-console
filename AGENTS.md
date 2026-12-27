@@ -56,7 +56,7 @@ Never:
 
 ## Frontend rules for agents
 
-- **Design spec**: `docs/superpowers/specs/2026-12-27-frontend-v1-design.md` is the source of truth for pages, layout and theme. `/preview` (`src/app/preview/page.tsx`) is a throwaway mockup of it; delete it once the real shell exists.
+- **Design spec**: `docs/superpowers/specs/2026-12-27-frontend-v1-design.md` is the source of truth for pages, layout and theme.
 - **Theme**: light mode only. Use the tokens in `src/app/globals.css` (`primary`, `muted`, `border`, `page`, `success`, `warning`, `destructive`), never hard-coded colors. Radius is 4px. Fonts are IBM Plex Sans and IBM Plex Mono.
 - **Blue is for actions only**: buttons, links that do something, selected rows. Names, labels, numbers and the sidebar stay in normal text colors.
 - **Components**: use shadcn components first (`pnpm dlx shadcn@latest add <name>`), then run `pnpm exec biome check --write`.
