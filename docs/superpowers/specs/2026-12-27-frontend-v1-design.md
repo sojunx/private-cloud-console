@@ -1,7 +1,7 @@
 # PrivateCloud Console: frontend v1 design
 
 Date: 2026-12-27
-Status: draft, waiting for approval. The `/preview` page shows this design.
+Status: approved and built (v1). The `/preview` mockup was removed once the real pages existed.
 
 ## Why
 
@@ -123,7 +123,7 @@ The others were dropped:
   - Right: last sync time and unread notification count.
 - **Page header**: title, one-line description and primary action (e.g. "Launch instance").
 
-### Search, notifications, account (see `/preview` J to M)
+### Search, notifications, account
 
 - **Search** (`Ctrl K` or a click): a palette opens over the top bar.
   - Results are grouped as Instances, Domains and Pages (actions such as "Launch instance").
@@ -186,7 +186,7 @@ The others were dropped:
 - Fake data lives in memory on the server, and mutations go through server actions. Changes show up until the dev server restarts.
 - A fake session: any email and password signs in, and the user is an admin. Users with the member role don't see the Users page.
 
-### Other pages (see `/preview` E to I)
+### Other pages
 
 List pages share one table pattern:
 
