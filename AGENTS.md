@@ -36,3 +36,20 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Git workflow for agents
+
+`main` is protected on GitHub: you can't push to it directly. Every change goes through a PR.
+
+1. Start from the latest `main`: `git switch main && git pull`.
+2. Create a branch: `git switch -c <type>/<short-desc>`, e.g. `feat/vm-list`.
+3. Before committing, run: `pnpm exec biome check --write && pnpm typecheck && pnpm build`.
+4. Commit only when the user asks. Message format: `<type>: <summary>`, where type is `feat`, `fix`, `chore`, `docs`, `refactor` or `ci`.
+5. Push the branch and open a PR: `git push -u origin <branch>`, then `gh pr create --fill`.
+6. Merge only when the user asks: `gh pr merge --squash --delete-branch`.
+7. Sync back: `git switch main && git fetch && git reset --hard origin/main`.
+
+Never:
+
+- Add `Co-authored-by: Claude …` or "Generated with Claude Code" to commits or PRs.
+- Push to `main`, or change GitHub settings, unless the user asks.
