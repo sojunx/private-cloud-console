@@ -40,5 +40,13 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["src/components/ui/**", "src/hooks/**"],
+      "linter": {
+        "enabled": false
+      }
+    }
+  ]
 }

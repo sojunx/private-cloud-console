@@ -15,7 +15,10 @@ const plexMono = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Private Cloud Console",
+  title: {
+    default: "PrivateCloud Console",
+    template: "%s · PrivateCloud Console",
+  },
   description: "Manage your private cloud infrastructure",
 }
 
