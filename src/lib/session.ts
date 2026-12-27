@@ -1,8 +1,9 @@
 import { cookies } from "next/headers"
 import { getUserByEmail } from "@/lib/data"
 import type { Role } from "@/lib/data/types"
+import { parseSessionCookie, SESSION_COOKIE } from "./session-cookie"
 
-export const SESSION_COOKIE = "pcc_session"
+export { SESSION_COOKIE } from "./session-cookie"
 
 export interface Session {
   userId: string
@@ -26,13 +27,6 @@ export async function sessionFor(email: string): Promise<Session> {
 }
 
 export async function getSession(): Promise<Session | null> {
-  const raw = (await cookies()).get(SESSION_COOKIE)?.value
-  let email: string | undefined
-  try {
-    email = raw ? JSON.parse(raw).email : undefined
-  } catch {
-    email = undefined
-  }
-  // Until sign-in exists (plan Task 11), a missing cookie means the seeded admin.
-  return sessionFor(email ?? "owner@example.com")
+  const email = parseSessionCookie((await cookies()).get(SESSION_COOKIE)?.value)
+  return email ? sessionFor(email) : null
 }
