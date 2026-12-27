@@ -9,7 +9,22 @@ import {
   ZONE,
 } from "./types"
 
+/** How long a fake launch takes before the instance is running. */
+export const LAUNCH_MS = 20_000
+
+/** Moves pending instances to running once their fake launch is done. */
+function settle() {
+  const now = Date.now()
+  for (const i of getStore().instances) {
+    if (i.state === "pending" && now - i.createdAt.getTime() >= LAUNCH_MS) {
+      i.state = "running"
+      logActivity(i.id, `${i.name} is running`)
+    }
+  }
+}
+
 export async function listInstances(): Promise<Instance[]> {
+  settle()
   return copy(
     [...getStore().instances].sort(
       (a, b) => b.createdAt.getTime() - a.createdAt.getTime(),
@@ -18,6 +33,7 @@ export async function listInstances(): Promise<Instance[]> {
 }
 
 export async function getInstance(id: string): Promise<Instance | null> {
+  settle()
   const found = getStore().instances.find((i) => i.id === id)
   return found ? copy(found) : null
 }

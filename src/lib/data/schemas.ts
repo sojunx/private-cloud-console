@@ -15,7 +15,7 @@ export const launchInstanceSchema = z.object({
     .number("Enter a disk size.")
     .int("Use a whole number.")
     .min(10, "Use at least 10 GB.")
-    .max(500, "Use at most 500 GB."),
+    .max(200, "Use at most 200 GB."),
   image: z.enum(
     Object.keys(OS_IMAGES) as [keyof typeof OS_IMAGES],
     "Pick an OS image.",
