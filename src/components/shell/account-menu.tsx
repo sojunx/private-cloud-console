@@ -2,6 +2,7 @@
 
 import { ChevronDown, CircleHelp, KeyRound, LogOut, User } from "lucide-react"
 import Link from "next/link"
+import { signOutAction } from "@/app/login/actions"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
@@ -57,10 +58,14 @@ export function AccountMenu({
           <CircleHelp /> Help & docs
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        {/* Sign out gets a real action with sign-in (plan Task 11). */}
-        <DropdownMenuItem render={<Link href="/login" />}>
-          <LogOut /> Sign out
-        </DropdownMenuItem>
+        <form action={signOutAction}>
+          <DropdownMenuItem
+            nativeButton
+            render={<button type="submit" className="w-full" />}
+          >
+            <LogOut /> Sign out
+          </DropdownMenuItem>
+        </form>
       </DropdownMenuContent>
     </DropdownMenu>
   )
